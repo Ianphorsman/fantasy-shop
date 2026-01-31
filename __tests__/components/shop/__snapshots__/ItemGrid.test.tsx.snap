@@ -1,0 +1,45 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ItemGrid empty state should match snapshot when no items 1`] = `
+<div>
+  <div
+    class="text-center py-12"
+  >
+    <p
+      class="text-zinc-400 text-lg"
+    >
+      No items found matching your filters.
+    </p>
+  </div>
+</div>
+`;
+
+exports[`ItemGrid with items should match snapshot with multiple items 1`] = `
+<div>
+  <div
+    class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+  >
+    <div
+      data-testid="item-card-item-1"
+    >
+      <span>
+        Sword of Fire
+      </span>
+    </div>
+    <div
+      data-testid="item-card-item-2"
+    >
+      <span>
+        Shield of Ice
+      </span>
+    </div>
+    <div
+      data-testid="item-card-item-3"
+    >
+      <span>
+        Helm of Thunder
+      </span>
+    </div>
+  </div>
+</div>
+`;

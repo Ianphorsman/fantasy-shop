@@ -6,7 +6,6 @@ describe("Purchase", () => {
   };
 
   before(() => {
-    // Register user for purchase tests
     cy.register(testUser.name, testUser.email, testUser.password);
     cy.url().should("include", "/login");
   });
@@ -33,7 +32,6 @@ describe("Purchase", () => {
 
     it("should display gold balance in header", () => {
       cy.visit("/shop");
-      // Verify gold balance is displayed (coin icon and a number)
       cy.get("header").should("contain", "🪙");
     });
 
@@ -56,7 +54,6 @@ describe("Purchase", () => {
 
     it("should cancel purchase", () => {
       cy.visit("/shop");
-      // Use a universal item (any class can buy)
       cy.contains("Traveler's Cloak").click();
       cy.contains("Purchase for").click();
       cy.contains("Cancel").click();
@@ -66,17 +63,14 @@ describe("Purchase", () => {
 
     it("should complete purchase successfully", () => {
       cy.visit("/shop");
-      // Use a universal item (any class can buy)
       cy.contains("Dire Wolf Companion").click();
       cy.contains("Purchase for").click();
       cy.contains("Confirm Purchase").click();
-      // Item should now show as owned
       cy.contains("Owned").should("be.visible");
     });
 
     it("should remove item from shop after purchase", () => {
       cy.visit("/shop");
-      // Item should no longer appear in shop after purchase
       cy.contains("Dire Wolf Companion").should("not.exist");
     });
 

@@ -56,7 +56,6 @@ export function calculateItemDiscounts(
   const now = context.now ?? new Date();
   const discounts: DiscountInfo[] = [];
 
-  // 1. Leaving soon discount (50%)
   // Item must have availableUntil set, be on final day, and been in shop for 30+ days
   if (item.availableUntil) {
     const daysInShop = daysBetween(item.createdAt, now);
@@ -71,7 +70,6 @@ export function calculateItemDiscounts(
     }
   }
 
-  // 2. Unpopular item discount (25%)
   // Item must be expensive (>1000), been in shop for 7+ days, and have <3 purchases
   const daysInShop = daysBetween(item.createdAt, now);
   if (
@@ -86,7 +84,6 @@ export function calculateItemDiscounts(
     });
   }
 
-  // 3. First-time buyer discount (20%)
   // User has no purchases, item is not seasonal
   if (context.isFirstTimeBuyer && !item.seasonalAvailability) {
     discounts.push({
@@ -118,17 +115,13 @@ export function calculatePricing(
     };
   }
 
-  // Additive discounts: sum all discount percentages
   const rawTotalDiscount = discounts.reduce((sum, d) => sum + d.percentage, 0);
-
-  // Cap at maximum discount (item cannot go below 20% of original price)
   const totalDiscountPercentage = Math.min(rawTotalDiscount, MAX_DISCOUNT_PERCENTAGE);
-
   const salePrice = item.price * (1 - totalDiscountPercentage / 100);
 
   return {
     originalPrice: item.price,
-    salePrice: Math.round(salePrice * 100) / 100, // Round to 2 decimal places
+    salePrice: Math.round(salePrice * 100) / 100,
     discounts,
     totalDiscountPercentage,
   };

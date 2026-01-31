@@ -6,26 +6,9 @@ import { eq, and, inArray, or, isNull, notInArray } from "drizzle-orm";
 import type { Item, CharacterClass } from "@/lib/db/schema";
 import { calculatePricing, type PricingResult } from "@/lib/pricing";
 import { isFirstTimeBuyer, getItemPurchaseCounts, getItemPurchaseCount } from "./purchases";
+import { getCurrentSeasonalEvent } from "@/lib/utils/seasonal";
 
 export type ItemWithPricing = Item & { pricing: PricingResult };
-
-function getCurrentSeasonalEvent(): SeasonalEvent | null {
-  const now = new Date();
-  const month = now.getMonth(); // 0-indexed (0 = January)
-  const day = now.getDate();
-
-  // Halloween: October 31st
-  if (month === 9 && day === 31) {
-    return "halloween";
-  }
-
-  // Christmas: December 25th
-  if (month === 11 && day === 25) {
-    return "christmas";
-  }
-
-  return null;
-}
 
 export async function getItems(filters?: {
   category?: string;
@@ -45,7 +28,6 @@ export async function getItems(filters?: {
 
   conditions.push(eq(items.inStock, true));
 
-  // Filter by class: show items with no restriction OR matching user's class
   if (filters?.userClass) {
     conditions.push(
       or(
@@ -55,13 +37,10 @@ export async function getItems(filters?: {
     );
   }
 
-  // Exclude already owned items
   if (filters?.excludeItemIds && filters.excludeItemIds.length > 0) {
     conditions.push(notInArray(items.id, filters.excludeItemIds));
   }
 
-  // Filter by seasonal availability: show items with no seasonal restriction
-  // OR items matching the current seasonal event
   const currentEvent = getCurrentSeasonalEvent();
   if (currentEvent) {
     conditions.push(
@@ -71,7 +50,6 @@ export async function getItems(filters?: {
       )!
     );
   } else {
-    // No active event - only show non-seasonal items
     conditions.push(isNull(items.seasonalAvailability));
   }
 

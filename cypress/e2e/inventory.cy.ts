@@ -37,7 +37,6 @@ describe("Inventory", () => {
 
   describe("Authenticated - With Purchases", () => {
     before(() => {
-      // Login and make a purchase
       cy.login(testUser.email, testUser.password);
       cy.visit("/shop");
       cy.contains("Dire Wolf Companion").click();
