@@ -9,11 +9,11 @@ describe("Shop", () => {
       cy.contains("Discover powerful weapons").should("be.visible");
     });
 
-    it("should display all 10 items", () => {
+    it("should display all 42 non-seasonal items", () => {
       cy.get('[class*="grid"]')
         .first()
         .within(() => {
-          cy.get("a").should("have.length", 10);
+          cy.get("a").should("have.length", 42);
         });
     });
 
@@ -63,8 +63,8 @@ describe("Shop", () => {
     });
 
     it("should show message when no items match filter", () => {
-      cy.contains("button", "Skins").click();
-      cy.contains("button", "Legendary").click();
+      cy.contains("button", "Mounts").click();
+      cy.contains("button", "Common").click();
       cy.contains("No items found").should("be.visible");
     });
 

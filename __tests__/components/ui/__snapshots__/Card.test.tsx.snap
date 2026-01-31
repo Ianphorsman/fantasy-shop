@@ -1,0 +1,92 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`Card snapshots renders basic card 1`] = `
+<div
+  class="rounded-xl border border-zinc-800 bg-zinc-900 shadow-lg"
+>
+  Card content
+</div>
+`;
+
+exports[`Card snapshots renders card with custom className 1`] = `
+<div
+  class="rounded-xl border border-zinc-800 bg-zinc-900 shadow-lg custom-class"
+>
+  Card content
+</div>
+`;
+
+exports[`Card snapshots renders complete card structure 1`] = `
+<div
+  class="rounded-xl border border-zinc-800 bg-zinc-900 shadow-lg"
+>
+  <div
+    class="flex flex-col space-y-1.5 p-6"
+  >
+    <h3
+      class="text-xl font-semibold text-zinc-100"
+    >
+      Card Title
+    </h3>
+    <p
+      class="text-sm text-zinc-400"
+    >
+      Card description text
+    </p>
+  </div>
+  <div
+    class="p-6 pt-0"
+  >
+    <p>
+      Main content goes here
+    </p>
+  </div>
+  <div
+    class="flex items-center p-6 pt-0"
+  >
+    <button>
+      Action
+    </button>
+  </div>
+</div>
+`;
+
+exports[`CardContent renders with correct classes 1`] = `
+<div
+  class="p-6 pt-0"
+>
+  Content
+</div>
+`;
+
+exports[`CardDescription renders with correct classes 1`] = `
+<p
+  class="text-sm text-zinc-400"
+>
+  Description
+</p>
+`;
+
+exports[`CardFooter renders with correct classes 1`] = `
+<div
+  class="flex items-center p-6 pt-0"
+>
+  Footer
+</div>
+`;
+
+exports[`CardHeader renders with correct classes 1`] = `
+<div
+  class="flex flex-col space-y-1.5 p-6"
+>
+  Header
+</div>
+`;
+
+exports[`CardTitle renders as h3 with correct classes 1`] = `
+<h3
+  class="text-xl font-semibold text-zinc-100"
+>
+  Title
+</h3>
+`;

@@ -62,7 +62,8 @@ describe("Inventory", () => {
         .within(() => {
           cy.contains("rare").should("be.visible");
           cy.contains("mount").should("be.visible");
-          cy.contains("1,200").should("be.visible");
+          // Price paid reflects first-time buyer discount (20% off 1,200 = 960)
+          cy.contains("960").should("be.visible");
         });
     });
 

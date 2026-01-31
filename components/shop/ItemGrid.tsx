@@ -3,10 +3,10 @@ import type { Item } from "@/lib/db/schema";
 
 interface ItemGridProps {
   items: Item[];
-  ownedItemIds?: string[];
+  userGold?: number | null;
 }
 
-export function ItemGrid({ items, ownedItemIds = [] }: ItemGridProps) {
+export function ItemGrid({ items, userGold }: ItemGridProps) {
   if (items.length === 0) {
     return (
       <div className="text-center py-12">
@@ -21,7 +21,7 @@ export function ItemGrid({ items, ownedItemIds = [] }: ItemGridProps) {
         <ItemCard
           key={item.id}
           item={item}
-          owned={ownedItemIds.includes(item.id)}
+          userGold={userGold}
         />
       ))}
     </div>

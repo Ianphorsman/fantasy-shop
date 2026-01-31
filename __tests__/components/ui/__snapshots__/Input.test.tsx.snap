@@ -1,0 +1,61 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`Input snapshots renders basic input 1`] = `
+<div
+  class="w-full"
+>
+  <input
+    class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-zinc-100 placeholder:text-zinc-500 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 transition-colors"
+  />
+</div>
+`;
+
+exports[`Input snapshots renders with error 1`] = `
+<div
+  class="w-full"
+>
+  <label
+    class="block text-sm font-medium text-zinc-300 mb-1.5"
+    for="email"
+  >
+    Email
+  </label>
+  <input
+    class="w-full rounded-lg border bg-zinc-800 px-4 py-2.5 text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:ring-1 transition-colors border-red-500 focus:border-red-500 focus:ring-red-500"
+    id="email"
+  />
+  <p
+    class="mt-1.5 text-sm text-red-500"
+  >
+    Invalid email
+  </p>
+</div>
+`;
+
+exports[`Input snapshots renders with label 1`] = `
+<div
+  class="w-full"
+>
+  <label
+    class="block text-sm font-medium text-zinc-300 mb-1.5"
+    for="email"
+  >
+    Email
+  </label>
+  <input
+    class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-zinc-100 placeholder:text-zinc-500 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 transition-colors"
+    id="email"
+  />
+</div>
+`;
+
+exports[`Input snapshots renders with placeholder 1`] = `
+<div
+  class="w-full"
+>
+  <input
+    class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-zinc-100 placeholder:text-zinc-500 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 transition-colors"
+    placeholder="Enter your email"
+  />
+</div>
+`;

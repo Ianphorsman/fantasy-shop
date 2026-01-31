@@ -1,0 +1,66 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`Button snapshots renders danger variant 1`] = `
+<button
+  class="inline-flex items-center justify-center rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed bg-red-600 text-white hover:bg-red-700 focus:ring-red-500 px-4 py-2 text-base"
+>
+  Danger
+</button>
+`;
+
+exports[`Button snapshots renders disabled state 1`] = `
+<button
+  class="inline-flex items-center justify-center rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed bg-purple-600 text-white hover:bg-purple-700 focus:ring-purple-500 px-4 py-2 text-base"
+  disabled=""
+>
+  Disabled
+</button>
+`;
+
+exports[`Button snapshots renders ghost variant 1`] = `
+<button
+  class="inline-flex items-center justify-center rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed bg-transparent text-zinc-300 hover:bg-zinc-800 focus:ring-zinc-500 px-4 py-2 text-base"
+>
+  Ghost
+</button>
+`;
+
+exports[`Button snapshots renders large size 1`] = `
+<button
+  class="inline-flex items-center justify-center rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed bg-purple-600 text-white hover:bg-purple-700 focus:ring-purple-500 px-6 py-3 text-lg"
+>
+  Large
+</button>
+`;
+
+exports[`Button snapshots renders outline variant 1`] = `
+<button
+  class="inline-flex items-center justify-center rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed border border-zinc-700 bg-transparent text-zinc-300 hover:bg-zinc-800 focus:ring-zinc-500 px-4 py-2 text-base"
+>
+  Outline
+</button>
+`;
+
+exports[`Button snapshots renders primary variant 1`] = `
+<button
+  class="inline-flex items-center justify-center rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed bg-purple-600 text-white hover:bg-purple-700 focus:ring-purple-500 px-4 py-2 text-base"
+>
+  Click me
+</button>
+`;
+
+exports[`Button snapshots renders secondary variant 1`] = `
+<button
+  class="inline-flex items-center justify-center rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed bg-zinc-800 text-white hover:bg-zinc-700 focus:ring-zinc-500 px-4 py-2 text-base"
+>
+  Secondary
+</button>
+`;
+
+exports[`Button snapshots renders small size 1`] = `
+<button
+  class="inline-flex items-center justify-center rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed bg-purple-600 text-white hover:bg-purple-700 focus:ring-purple-500 px-3 py-1.5 text-sm"
+>
+  Small
+</button>
+`;

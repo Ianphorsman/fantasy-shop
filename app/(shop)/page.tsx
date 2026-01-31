@@ -1,19 +1,17 @@
 import Link from "next/link";
 import { getFeaturedItems } from "@/lib/actions/items";
 import { auth } from "@/lib/auth/config";
-import { getUserPurchasedItemIds } from "@/lib/actions/purchases";
+import { getCurrentUserGold } from "@/lib/actions/purchases";
 import { Button } from "@/components/ui/Button";
 import { ItemGrid } from "@/components/shop/ItemGrid";
-import { Badge, getRarityColor } from "@/components/ui/Badge";
+import { Badge } from "@/components/ui/Badge";
 
 export default async function HomePage() {
   const session = await auth();
 
-  const [featuredItems, ownedItemIds] = await Promise.all([
+  const [featuredItems, userGold] = await Promise.all([
     getFeaturedItems(),
-    session?.user?.id
-      ? getUserPurchasedItemIds(session.user.id)
-      : Promise.resolve([]),
+    session?.user?.id ? getCurrentUserGold() : Promise.resolve(null),
   ]);
 
   return (
@@ -82,7 +80,7 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <ItemGrid items={featuredItems} ownedItemIds={ownedItemIds} />
+          <ItemGrid items={featuredItems} userGold={userGold} />
         </div>
       </section>
 

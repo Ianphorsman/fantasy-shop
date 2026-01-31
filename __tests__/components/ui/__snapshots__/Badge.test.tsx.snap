@@ -1,0 +1,117 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`Badge snapshots class variants renders mage class 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide bg-blue-500/20 text-blue-400 border-blue-500/50"
+>
+  <span
+    class="text-sm"
+  >
+    🔮
+  </span>
+  mage only
+</span>
+`;
+
+exports[`Badge snapshots class variants renders ranger class 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide bg-green-500/20 text-green-400 border-green-500/50"
+>
+  <span
+    class="text-sm"
+  >
+    🏹
+  </span>
+  ranger only
+</span>
+`;
+
+exports[`Badge snapshots class variants renders rogue class 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide bg-purple-500/20 text-purple-400 border-purple-500/50"
+>
+  <span
+    class="text-sm"
+  >
+    🗡️
+  </span>
+  rogue only
+</span>
+`;
+
+exports[`Badge snapshots class variants renders warrior class 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide bg-red-500/20 text-red-400 border-red-500/50"
+>
+  <span
+    class="text-sm"
+  >
+    ⚔️
+  </span>
+  warrior only
+</span>
+`;
+
+exports[`Badge snapshots rarity variants renders common rarity 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide bg-gray-500/20 text-gray-400 border-gray-500/50"
+>
+  Common
+</span>
+`;
+
+exports[`Badge snapshots rarity variants renders epic rarity 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide bg-purple-500/20 text-purple-400 border-purple-500/50"
+>
+  Epic
+</span>
+`;
+
+exports[`Badge snapshots rarity variants renders legendary rarity 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide bg-orange-500/20 text-orange-400 border-orange-500/50"
+>
+  Legendary
+</span>
+`;
+
+exports[`Badge snapshots rarity variants renders rare rarity 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide bg-blue-500/20 text-blue-400 border-blue-500/50"
+>
+  Rare
+</span>
+`;
+
+exports[`Badge snapshots rarity variants renders uncommon rarity 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide bg-green-500/20 text-green-400 border-green-500/50"
+>
+  Uncommon
+</span>
+`;
+
+exports[`Badge snapshots renders category variant 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide bg-zinc-700/50 text-zinc-400 border-zinc-600/50"
+>
+  Weapon
+</span>
+`;
+
+exports[`Badge snapshots renders default variant 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide bg-zinc-800 text-zinc-300 border-zinc-700"
+>
+  Default
+</span>
+`;
+
+exports[`Badge snapshots renders owned variant 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide bg-emerald-500/20 text-emerald-400 border-emerald-500/50"
+>
+  Owned
+</span>
+`;

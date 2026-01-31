@@ -56,7 +56,8 @@ describe("Purchase", () => {
 
     it("should cancel purchase", () => {
       cy.visit("/shop");
-      cy.contains("Apprentice Robes").click();
+      // Use a universal item (any class can buy)
+      cy.contains("Traveler's Cloak").click();
       cy.contains("Purchase for").click();
       cy.contains("Cancel").click();
       cy.contains("Purchase for").should("be.visible");
@@ -65,27 +66,23 @@ describe("Purchase", () => {
 
     it("should complete purchase successfully", () => {
       cy.visit("/shop");
-      cy.contains("Elven Longbow").click();
+      // Use a universal item (any class can buy)
+      cy.contains("Dire Wolf Companion").click();
       cy.contains("Purchase for").click();
       cy.contains("Confirm Purchase").click();
       // Item should now show as owned
       cy.contains("Owned").should("be.visible");
     });
 
-    it("should show owned badge after purchase", () => {
+    it("should remove item from shop after purchase", () => {
       cy.visit("/shop");
-      cy.contains("Elven Longbow")
-        .closest("a")
-        .within(() => {
-          cy.contains("Owned").should("be.visible");
-        });
+      // Item should no longer appear in shop after purchase
+      cy.contains("Dire Wolf Companion").should("not.exist");
     });
 
-    it("should prevent duplicate purchase", () => {
-      cy.visit("/shop");
-      cy.contains("Elven Longbow").click();
-      cy.contains("Owned").should("be.visible");
-      cy.contains("Purchase for").should("not.exist");
+    it("should show purchased item in inventory", () => {
+      cy.visit("/inventory");
+      cy.contains("Dire Wolf Companion").should("be.visible");
     });
   });
 });

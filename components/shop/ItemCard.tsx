@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/Card";
-import { Badge, getRarityBorderColor } from "@/components/ui/Badge";
+import { Badge } from "@/components/ui/Badge";
+import { getRarityBorderColor } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils/cn";
+import { QuickBuyButton } from "./QuickBuyButton";
 import type { Item } from "@/lib/db/schema";
 
 interface ItemCardProps {
   item: Item;
-  owned?: boolean;
+  userGold?: number | null;
 }
 
 const categoryIcons: Record<string, string> = {
@@ -16,7 +18,9 @@ const categoryIcons: Record<string, string> = {
   skin: "✨",
 };
 
-export function ItemCard({ item, owned = false }: ItemCardProps) {
+export function ItemCard({ item, userGold }: ItemCardProps) {
+  const canAfford = userGold !== null && userGold !== undefined && userGold >= item.price;
+
   return (
     <Link href={`/shop/${item.id}`}>
       <Card
@@ -33,25 +37,37 @@ export function ItemCard({ item, owned = false }: ItemCardProps) {
                 {item.name}
               </CardTitle>
             </div>
-            {owned && <Badge variant="owned">Owned</Badge>}
           </div>
           <div className="flex flex-wrap gap-2 mt-2">
             <Badge variant="rarity" rarity={item.rarity}>
               {item.rarity}
             </Badge>
             <Badge variant="category">{item.category}</Badge>
+            {item.classRestriction && (
+              <Badge
+                variant="class"
+                characterClass={item.classRestriction}
+              >
+                {item.classRestriction}
+              </Badge>
+            )}
           </div>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-zinc-400 line-clamp-2">{item.description}</p>
         </CardContent>
-        <CardFooter>
+        <CardFooter className="flex justify-between items-center">
           <div className="flex items-center gap-1">
             <span className="text-yellow-500">🪙</span>
             <span className="text-xl font-bold text-zinc-100">
               {item.price.toLocaleString()}
             </span>
           </div>
+          <QuickBuyButton
+            itemId={item.id}
+            price={item.price}
+            canAfford={canAfford}
+          />
         </CardFooter>
       </Card>
     </Link>

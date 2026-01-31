@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getItemById } from "@/lib/actions/items";
-import { hasUserPurchasedItem } from "@/lib/actions/purchases";
+import { hasUserPurchasedItem, getUserCharacterClass } from "@/lib/actions/purchases";
 import { auth } from "@/lib/auth/config";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Badge, getRarityColor, getRarityBorderColor } from "@/components/ui/Badge";
@@ -31,11 +31,17 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
   }
 
   const session = await auth();
-  const owned = session?.user?.id
-    ? await hasUserPurchasedItem(session.user.id, item.id)
-    : false;
+  const [owned, userClass] = await Promise.all([
+    session?.user?.id
+      ? hasUserPurchasedItem(session.user.id, item.id)
+      : Promise.resolve(false),
+    session?.user?.id
+      ? getUserCharacterClass(session.user.id)
+      : Promise.resolve(null),
+  ]);
 
   const stats = item.stats as Record<string, number> | null;
+  const isWrongClass = item.classRestriction && userClass && item.classRestriction !== userClass;
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
@@ -55,11 +61,16 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
         >
           <div className="text-center">
             <span className="text-9xl">{categoryIcons[item.category]}</span>
-            <div className="mt-4 flex justify-center gap-2">
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
               <Badge variant="rarity" rarity={item.rarity}>
                 {item.rarity}
               </Badge>
               <Badge variant="category">{item.category}</Badge>
+              {item.classRestriction && (
+                <Badge variant="class" characterClass={item.classRestriction}>
+                  {item.classRestriction} only
+                </Badge>
+              )}
             </div>
           </div>
         </Card>
@@ -67,7 +78,7 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
         {/* Item Details */}
         <div className="space-y-6">
           <div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 flex-wrap">
               <h1
                 className={cn(
                   "text-3xl font-bold",
@@ -81,6 +92,11 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
             <p className="mt-4 text-zinc-400 leading-relaxed">
               {item.description}
             </p>
+            {isWrongClass && (
+              <div className="mt-4 rounded-lg border border-amber-500/50 bg-amber-500/10 px-4 py-3 text-sm text-amber-400">
+                This item is only available to {item.classRestriction}s. You are a {userClass}.
+              </div>
+            )}
           </div>
 
           {/* Stats */}
@@ -100,7 +116,7 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
                         {stat.replace(/([A-Z])/g, " $1").trim()}
                       </span>
                       <span className="font-semibold text-purple-400">
-                        +{value}
+                        {value >= 0 ? "+" : ""}{value}
                       </span>
                     </div>
                   ))}
@@ -127,6 +143,8 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
                 itemName={item.name}
                 price={item.price}
                 owned={owned}
+                classRestriction={item.classRestriction}
+                userClass={userClass}
               />
             </CardContent>
           </Card>

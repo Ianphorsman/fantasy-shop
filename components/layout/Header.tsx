@@ -4,15 +4,32 @@ import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { getCurrentUserGold } from "@/lib/actions/purchases";
+import { getCurrentUserGold, getCurrentUserCharacterClass } from "@/lib/actions/purchases";
+import type { CharacterClass } from "@/lib/db/schema";
+
+const classIcons: Record<CharacterClass, string> = {
+  warrior: "⚔️",
+  mage: "🔮",
+  ranger: "🏹",
+  rogue: "🗡️",
+};
+
+const classColors: Record<CharacterClass, string> = {
+  warrior: "text-red-400",
+  mage: "text-blue-400",
+  ranger: "text-green-400",
+  rogue: "text-purple-400",
+};
 
 export function Header() {
   const { data: session, status } = useSession();
   const [gold, setGold] = useState<number | null>(null);
+  const [characterClass, setCharacterClass] = useState<CharacterClass | null>(null);
 
   useEffect(() => {
     if (session?.user) {
       getCurrentUserGold().then(setGold);
+      getCurrentUserCharacterClass().then(setCharacterClass);
     }
   }, [session]);
 
@@ -46,16 +63,24 @@ export function Header() {
                 Shop
               </Link>
               {session && (
-                <Link
-                  href="/inventory"
-                  className="text-sm font-medium text-zinc-400 hover:text-zinc-100 transition-colors"
-                >
-                  Inventory
-                </Link>
+                <>
+                  <Link
+                    href="/inventory"
+                    className="text-sm font-medium text-zinc-400 hover:text-zinc-100 transition-colors"
+                  >
+                    Inventory
+                  </Link>
+                  <Link
+                    href="/profile"
+                    className="text-sm font-medium text-zinc-400 hover:text-zinc-100 transition-colors"
+                  >
+                    Profile
+                  </Link>
+                </>
               )}
             </nav>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             {status === "loading" ? (
               <div className="h-9 w-20 animate-pulse rounded-lg bg-zinc-800" />
             ) : session ? (
@@ -66,9 +91,19 @@ export function Header() {
                     {gold !== null ? gold.toLocaleString() : "..."}
                   </span>
                 </div>
-                <span className="hidden sm:block text-sm text-zinc-400">
-                  {session.user?.name}
-                </span>
+                <div className="hidden sm:flex items-center gap-2">
+                  {characterClass && (
+                    <span
+                      className={`text-lg ${classColors[characterClass]}`}
+                      title={characterClass.charAt(0).toUpperCase() + characterClass.slice(1)}
+                    >
+                      {classIcons[characterClass]}
+                    </span>
+                  )}
+                  <span className="text-sm text-zinc-400">
+                    {session.user?.name}
+                  </span>
+                </div>
                 <Button
                   variant="outline"
                   size="sm"
